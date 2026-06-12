@@ -3,25 +3,152 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background: #0D0014;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  color: #F5F5F5;
+  background: #0D0014;
+  overflow-x: hidden;
+  isolation: isolate;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* Subtle dot grid overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image: radial-gradient(circle, #2A0045 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0014;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A0045;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F5E642;
+}
+
+/* Utility: max-width container */
+.max-width-container {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Hero section glow */
+.hero-glow {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(245,230,66,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(80px);
+}
+
+/* Card base — sharp corners, editorial */
+.card {
+  position: relative;
+  border: 2px solid #2A0045;
+  border-radius: 0;
+  background: #130020;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0px #F5E642;
+  border-color: #F5E642;
+}
+
+/* Pill / tag style */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border: 2px solid #2A0045;
+  border-radius: 0;
+  background: #130020;
+  color: #8B7FA0;
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  transition: all 0.15s ease;
+}
+
+.pill:hover {
+  color: #F5E642;
+  border-color: #F5E642;
+  background: rgba(245, 230, 66, 0.06);
+}
+
+/* Accent underline for section headers */
+.section-label {
+  display: inline-block;
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #F5E642;
+  border: 2px solid #2A0045;
+  padding: 4px 12px;
+  margin-bottom: 16px;
+}
+
+/* Cursor blink for terminal effect */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* Neon green pulse */
+@keyframes neon-pulse {
+  0%, 100% { box-shadow: 0 0 4px #39FF14, 0 0 8px rgba(57,255,20,0.4); }
+  50% { box-shadow: 0 0 8px #39FF14, 0 0 16px rgba(57,255,20,0.6); }
+}
+
+.neon-dot {
+  width: 8px;
+  height: 8px;
+  background: #39FF14;
+  border-radius: 50%;
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+/* Selection colors */
+::selection {
+  background: rgba(245,230,66,0.3);
+  color: #F5F5F5;
 }
