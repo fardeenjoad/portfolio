@@ -6,8 +6,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative"
-      style={{ padding: "100px 60px" }}
+      className="relative py-24 md:py-32 px-6 md:px-12 lg:px-16"
     >
       <div className="max-width-container">
         {/* Section label */}
@@ -31,26 +30,22 @@ export default function About() {
             <h2 className="font-display font-extrabold text-4xl md:text-5xl text-text-primary mb-6 leading-tight">
               Self-taught engineer
               <br />
-              <span className="text-accent">obsessed with scale.</span>
+              <span className="text-text-primary">focused on high-integrity systems.</span>
             </h2>
             <div className="space-y-4 font-mono text-sm text-text-muted leading-relaxed">
               <p>
-                I&apos;m Fardeen — a backend developer from Rajasthan, India with 2 years of
-                hands-on experience building production-grade APIs, microservices, and
-                LLM-powered automation systems. No CS degree. Pure self-teaching, open-source
-                contribution, and relentless building.
+                I&apos;m Fardeen — a backend engineer specializing in secure API design, transactional ledger systems, and event-driven microservices. With 2+ years of production experience shipping for clients in the US, UK, and Gulf, I build code that treats data consistency and security as first-class citizens.
               </p>
               <p>
-                I specialize in <span className="text-text-primary">Node.js/Express</span>,{" "}
-                <span className="text-text-primary">AWS infrastructure</span>,{" "}
-                <span className="text-text-primary">PostgreSQL/MongoDB</span>, and integrating{" "}
-                <span className="text-text-primary">LLM pipelines</span> into real products. I
-                architect systems that handle traffic, maintain uptime, and ship clean code.
+                I specialize in <span className="text-text-primary">Node.js/TypeScript</span>,{" "}
+                <span className="text-text-primary">PostgreSQL/Redis optimization</span>,{" "}
+                <span className="text-text-primary">payment gateways (Stripe, Razorpay)</span>, and{" "}
+                <span className="text-text-primary">AWS infrastructure</span>. I architect systems utilizing optimistic locking, distributed locking (Redlock), and idempotent operations to prevent race conditions during high-volume concurrent transactions.
               </p>
               <p>
-                Currently targeting full-time backend roles in the{" "}
-                <span className="text-accent">Gulf region (Qatar/Dubai)</span> and{" "}
-                <span className="text-accent">international remote</span> opportunities.
+                Currently targeting fintech and high-integrity backend roles in the{" "}
+                <span className="text-text-primary">Gulf region (Qatar/Dubai)</span> and{" "}
+                <span className="text-text-primary">international remote</span> opportunities.
               </p>
             </div>
           </motion.div>

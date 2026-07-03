@@ -6,7 +6,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t-2 border-border-col" style={{ padding: "40px 60px" }}>
+    <footer className="border-t-2 border-border-col py-12 px-6 md:px-12 lg:px-16">
       <div className="max-width-container">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           {/* Left */}

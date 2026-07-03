@@ -9,7 +9,7 @@ export default function Hero() {
   useEffect(() => setMounted(true), []);
 
   // Typewriter for subtitle
-  const subtitle = "Backend Engineer — APIs, Microservices & LLM Systems";
+  const subtitle = "Fintech Backend Engineer — Secure APIs, Event-Driven Ledgers & Microservices";
   const [typed, setTyped] = useState("");
   const [showCursor, setShowCursor] = useState(true);
 
@@ -35,14 +35,16 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[100vh] flex items-center justify-center overflow-hidden"
-      style={{ padding: "100px 60px" }}
+      className="relative min-h-[100vh] flex flex-col justify-between overflow-hidden py-16 md:py-24 px-6 md:px-12 lg:px-16"
     >
       {/* Background glow */}
       <div className="hero-glow" />
 
+      {/* Spacer to align content */}
+      <div className="hidden lg:block h-6" />
+
       {/* Content — 2 column: left text + right terminal */}
-      <div className="relative z-10 max-w-6xl w-full grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
+      <div className="relative z-10 max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center my-auto">
         {/* LEFT — Heading & CTA */}
         <div>
           {/* Status line */}
@@ -50,15 +52,11 @@ export default function Hero() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex items-center gap-3 mb-8"
+            className="flex items-center gap-3 mb-12"
           >
             <span className="neon-dot" />
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-neon">
               Available for hire
-            </span>
-            <span className="w-12 h-[2px] bg-border-col hidden sm:block" />
-            <span className="font-mono text-xs text-text-muted hidden sm:block">
-              Rajasthan → Gulf / Remote
             </span>
           </motion.div>
 
@@ -67,12 +65,14 @@ export default function Hero() {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.4, ease: "easeOut" }}
-            className="font-display font-extrabold leading-[0.95] tracking-tight mb-6"
-            style={{ fontSize: "clamp(2.5rem, 6vw, 5.5rem)" }}
+            className="font-display font-extrabold leading-[1.05] tracking-tight mb-8"
+            style={{ fontSize: "clamp(2.2rem, 5.2vw, 4.5rem)" }}
           >
             <span className="text-text-primary">I BUILD</span>
             <br />
-            <span className="text-accent">BACKEND</span>
+            <span className="text-text-primary">SECURE</span>
+            <br />
+            <span className="text-text-primary">BACKEND</span>
             <br />
             <span className="text-text-primary">SYSTEMS</span>
           </motion.h1>
@@ -82,7 +82,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.8 }}
-            className="font-mono text-sm text-text-muted mb-8 h-6"
+            className="font-mono text-sm text-text-muted mb-12 h-12 md:h-6"
           >
             <span className="text-accent/70">$</span>{" "}
             <span>{typed}</span>
@@ -98,7 +98,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 1.0 }}
-            className="flex flex-wrap gap-4 mb-12 lg:mb-0"
+            className="flex flex-wrap gap-4"
           >
             <a
               href="#projects"
@@ -111,10 +111,20 @@ export default function Hero() {
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-8 py-4 border-2 border-border-col text-text-muted font-display font-bold text-sm uppercase tracking-widest hover:border-accent hover:text-accent transition-all duration-150"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-bg border-2 border-white font-display font-extrabold text-sm uppercase tracking-widest hover:bg-white/90 transition-all duration-150"
             >
               Contact Me
             </a>
+          </motion.div>
+
+          {/* Social Proof Line */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 1.1 }}
+            className="font-mono text-[10px] md:text-xs text-text-muted uppercase tracking-[0.15em] mt-12 text-left max-w-xl leading-relaxed"
+          >
+            2+ YEARS PRODUCTION EXPERIENCE · SIGNOVATE TECHNOLOGIES · SECURE LEDGERS, APIs & TRANSACTION PIPELINES FOR FINTECH & SAAS
           </motion.div>
         </div>
 
@@ -124,23 +134,22 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Bottom stats row — full width */}
+      {/* Bottom stats row — flows naturally */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 1.3 }}
-        className="absolute bottom-0 left-0 right-0 border-t-2 border-border-col"
-        style={{ padding: "24px 60px" }}
+        className="w-full max-w-6xl mx-auto border-t-2 border-border-col py-8 mt-16 shrink-0"
       >
-        <div className="max-w-6xl mx-auto flex flex-wrap gap-12">
+        <div className="flex flex-wrap gap-12 justify-start">
           {[
-            { value: "2+", label: "Years Exp." },
-            { value: "15+", label: "Projects" },
-            { value: "6+", label: "Tech Stack" },
-            { value: "99.9%", label: "API Uptime" },
+            { value: "2+", label: "Years Production Experience" },
+            { value: "15+", label: "Systems Shipped" },
+            { value: "40%", label: "Latency Reduction (Redis Caching)" },
+            { value: "5+", label: "RBAC Permission Tiers" },
           ].map((stat) => (
             <div key={stat.label}>
-              <div className="font-display font-extrabold text-2xl text-accent">
+              <div className="font-display font-extrabold text-2xl text-text-primary">
                 {stat.value}
               </div>
               <div className="font-mono text-xs text-text-muted uppercase tracking-wider mt-1">

@@ -39,7 +39,7 @@ const socials = [
 
 export default function Contact() {
   const [formState, setFormState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", company: "", message: "" });
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -54,7 +54,7 @@ export default function Contact() {
 
       if (res.ok) {
         setFormState("sent");
-        setFormData({ name: "", email: "", message: "" });
+        setFormData({ name: "", email: "", company: "", message: "" });
         setTimeout(() => setFormState("idle"), 4000);
       } else {
         setFormState("error");
@@ -69,8 +69,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative"
-      style={{ padding: "100px 60px" }}
+      className="relative py-24 md:py-32 px-6 md:px-12 lg:px-16"
     >
       <div className="max-width-container">
         {/* Section label */}
@@ -90,7 +89,7 @@ export default function Contact() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="font-display font-extrabold text-4xl md:text-5xl text-text-primary mt-4 mb-4"
         >
-          Let&apos;s <span className="text-accent">connect.</span>
+          Let&apos;s <span className="text-text-primary">connect.</span>
         </motion.h2>
 
         <motion.p
@@ -142,6 +141,20 @@ export default function Contact() {
                   required
                   className="w-full bg-bg border-2 border-border-col px-4 py-3 font-mono text-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-150 placeholder:text-text-muted/40"
                   placeholder="you@company.com"
+                />
+              </div>
+
+              {/* Company */}
+              <div>
+                <label className="block font-mono text-xs text-text-muted uppercase tracking-wider mb-2">
+                  Company / Organization
+                </label>
+                <input
+                  type="text"
+                  value={formData.company}
+                  onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                  className="w-full bg-bg border-2 border-border-col px-4 py-3 font-mono text-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-150 placeholder:text-text-muted/40"
+                  placeholder="Your company name (optional)"
                 />
               </div>
 
@@ -218,12 +231,12 @@ export default function Contact() {
 
             {/* Download resume card */}
             <a
-              href="/resume.pdf"
+              href="/resume"
               target="_blank"
               rel="noopener noreferrer"
-              className="card p-6 flex items-center gap-5 group cursor-pointer block border-accent/30"
+              className="card p-6 flex items-center gap-5 group cursor-pointer block border-border-col hover:border-accent transition-colors duration-150"
             >
-              <div className="text-accent">
+              <div className="text-text-muted group-hover:text-accent transition-colors duration-150">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square">
                   <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
                 </svg>
@@ -232,7 +245,7 @@ export default function Contact() {
                 <div className="font-mono text-xs text-text-muted uppercase tracking-wider">
                   Resume
                 </div>
-                <div className="font-mono text-sm text-accent mt-1">
+                <div className="font-mono text-sm text-text-primary group-hover:text-accent transition-colors duration-150 mt-1">
                   Download PDF ↗
                 </div>
               </div>

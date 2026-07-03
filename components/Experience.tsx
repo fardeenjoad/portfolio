@@ -4,40 +4,31 @@ import { motion } from "framer-motion";
 
 const experiences = [
   {
-    period: "2024 — Present",
+    period: "March 2024 — June 2026",
     role: "Backend Developer",
+    company: "Signovate Technologies",
+    location: "Hybrid",
+    description:
+      "Built scalable backend systems for Signovate's client projects across web and enterprise applications. Designed and developed RESTful and GraphQL APIs primarily in Node.js, with select services in FastAPI (Python), following clean architecture principles for long-term maintainability. Owned database design and query optimization in PostgreSQL, ensuring data integrity and performance under production load. Implemented Redis-based caching layers to reduce latency on high-traffic endpoints. Contributed to system design decisions — service architecture, scalability planning, and load handling. Set up and maintained CI/CD pipelines for automated testing and deployment on AWS. Worked cross-functionally with frontend and DevOps teams to ship end-to-end features.",
+    stack: ["Node.js", "FastAPI", "GraphQL", "PostgreSQL", "Redis", "AWS", "CI/CD"],
+  },
+  {
+    period: "2024 — Present",
+    role: "Freelance Backend Developer",
     company: "Freelance / Contract",
     location: "Remote",
     description:
-      "Building production APIs and microservices for international clients. Designing database schemas, implementing auth systems, and integrating LLM pipelines into SaaS products.",
-    stack: ["Node.js", "TypeScript", "AWS", "PostgreSQL", "OpenAI"],
-  },
-  {
-    period: "2023 — 2024",
-    role: "Junior Backend Developer",
-    company: "Startup (India)",
-    location: "Remote",
-    description:
-      "Developed RESTful APIs serving 50K+ users. Implemented caching strategies that reduced response times by 40%. Set up CI/CD pipelines and monitoring dashboards.",
-    stack: ["Express.js", "MongoDB", "Redis", "Docker", "GitHub Actions"],
-  },
-  {
-    period: "2022 — 2023",
-    role: "Self-Taught Developer",
-    company: "Independent",
-    location: "Rajasthan, India",
-    description:
-      "Intensive self-learning period. Completed 200+ hours of backend coursework, built 10+ full-stack projects, contributed to open-source, and earned certifications in AWS and Node.js.",
-    stack: ["JavaScript", "Python", "Git", "Linux", "DSA"],
+      "Building secure APIs, event-driven ledger databases, and high-concurrency payment integrations for international fintech and SaaS platforms. Architecting transaction pipelines with optimistic locking, distributed locking (Redlock), and auditing layers to ensure absolute transaction safety.",
+    stack: ["Node.js", "TypeScript", "AWS", "PostgreSQL", "Redis (Redlock)", "Stripe / Razorpay"],
   },
 ];
+
 
 export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative"
-      style={{ padding: "100px 60px" }}
+      className="relative py-24 md:py-32 px-6 md:px-12 lg:px-16"
     >
       <div className="max-width-container">
         {/* Section label */}
@@ -57,7 +48,7 @@ export default function Experience() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="font-display font-extrabold text-4xl md:text-5xl text-text-primary mt-4 mb-12"
         >
-          Where I&apos;ve <span className="text-accent">been.</span>
+          Where I&apos;ve <span className="text-text-primary">been.</span>
         </motion.h2>
 
         {/* Timeline */}
@@ -88,7 +79,7 @@ export default function Experience() {
                       <h3 className="font-display font-extrabold text-xl text-text-primary">
                         {exp.role}
                       </h3>
-                      <div className="font-mono text-sm text-accent mt-1">
+                      <div className="font-mono text-sm text-text-primary mt-1">
                         {exp.company}
                       </div>
                     </div>

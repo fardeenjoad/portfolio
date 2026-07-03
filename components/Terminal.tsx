@@ -26,34 +26,27 @@ function processCommand(raw: string): TerminalLine[] {
   switch (base) {
     case "help":
       return [
-        { type: "output", content: "╔══════════════════════════════════════╗" },
-        { type: "output", content: "║  FARDEEN.DEV — COMMAND REFERENCE     ║" },
-        { type: "output", content: "╠══════════════════════════════════════╣" },
-        { type: "output", content: "║  whoami     → Identity & role        ║" },
-        { type: "output", content: "║  about      → Background summary     ║" },
-        { type: "output", content: "║  skills     → Tech stack list        ║" },
-        { type: "output", content: "║  projects   → Portfolio works        ║" },
-        { type: "output", content: "║  experience → Work history           ║" },
-        { type: "output", content: "║  contact    → Email & socials        ║" },
-        { type: "output", content: "║  neofetch   → System info display    ║" },
-        { type: "output", content: "║  ls         → List directory         ║" },
-        { type: "output", content: "║  cat <file> → Read file contents     ║" },
-        { type: "output", content: "║  ping <host>→ Network check          ║" },
-        { type: "output", content: "║  date       → Current timestamp      ║" },
-        { type: "output", content: "║  uptime     → System uptime          ║" },
-        { type: "output", content: "║  sudo       → Elevated access        ║" },
-        { type: "output", content: "║  matrix     → Enter the matrix       ║" },
-        { type: "output", content: "║  secret     → ???                    ║" },
-        { type: "output", content: "║  clear      → Clear terminal         ║" },
-        { type: "output", content: "╚══════════════════════════════════════╝" },
+        { type: "output", content: "╔══════════════════════════════════════════╗" },
+        { type: "output", content: "║  FARDEEN.DEV — COMMAND REFERENCE         ║" },
+        { type: "output", content: "╠══════════════════════════════════════════╣" },
+        { type: "output", content: "║  whoami        → Identity & short bio    ║" },
+        { type: "output", content: "║  projects      → Portfolio project works ║" },
+        { type: "output", content: "║  stack         → Core tech stack list    ║" },
+        { type: "output", content: "║  cache --stats → Cache real metrics info ║" },
+        { type: "output", content: "║  resume        → View & print resume     ║" },
+        { type: "output", content: "║  clear         → Clear terminal          ║" },
+        { type: "output", content: "║  help          → Show this help message  ║" },
+        { type: "output", content: "╚══════════════════════════════════════════╝" },
       ];
 
     case "whoami":
       return [
         { type: "success", content: "FARDEEN" },
-        { type: "output", content: "Role     : Backend Engineer" },
+        { type: "output", content: "Bio      : Self-taught backend engineer with 2+ years of" },
+        { type: "output", content: "           production experience building high-integrity systems." },
+        { type: "output", content: "Focus    : Secure APIs, transactional ledger systems," },
+        { type: "output", content: "           and event-driven microservices." },
         { type: "output", content: "Location : Rajasthan, India" },
-        { type: "output", content: "Status   : Available for hire ●" },
         { type: "output", content: "Target   : Gulf (Qatar/Dubai) / Remote" },
       ];
 
@@ -61,69 +54,93 @@ function processCommand(raw: string): TerminalLine[] {
       return [
         { type: "output", content: "┌─ about.md ──────────────────────────┐" },
         { type: "output", content: "│                                     │" },
-        { type: "output", content: "│  Self-taught backend engineer with  │" },
-        { type: "output", content: "│  2+ years building production APIs, │" },
-        { type: "output", content: "│  microservices & LLM-powered apps.  │" },
+        { type: "output", content: "│  Backend Systems Engineer focused  │" },
+        { type: "output", content: "│  on secure transaction pipelines,   │" },
+        { type: "output", content: "│  double-entry ledger accuracy, and  │" },
+        { type: "output", content: "│  high-performance microservices.    │" },
         { type: "output", content: "│                                     │" },
-        { type: "output", content: "│  No CS degree — pure self-teaching, │" },
-        { type: "output", content: "│  open-source & relentless building. │" },
-        { type: "output", content: "│                                     │" },
-        { type: "output", content: "│  Obsessed with clean architecture,  │" },
-        { type: "output", content: "│  API design & system scalability.   │" },
+        { type: "output", content: "│  Obsessed with database isolation,  │" },
+        { type: "output", content: "│  idempotency, and preventing race   │" },
+        { type: "output", content: "│  conditions under concurrent load.  │" },
         { type: "output", content: "│                                     │" },
         { type: "output", content: "└─────────────────────────────────────┘" },
       ];
 
     case "skills":
+    case "stack":
       return [
-        { type: "success", content: "── Core Stack ──────────────────────" },
-        { type: "output", content: "  Languages   : Node.js · TypeScript · Python · SQL" },
-        { type: "output", content: "  Frameworks  : Express · NestJS · Next.js · FastAPI" },
-        { type: "output", content: "  Databases   : PostgreSQL · MongoDB · Redis · DynamoDB" },
-        { type: "output", content: "  Cloud       : AWS (EC2/S3/Lambda) · Docker · Nginx" },
-        { type: "output", content: "  AI/LLM      : OpenAI · LangChain · RAG · Vector DBs" },
-        { type: "output", content: "  Tools       : Git · Jest · GitHub Actions · Linux" },
-        { type: "output", content: "" },
-        { type: "system", content: "  Proficiency: ████████████████████░░ 90%" },
+        { type: "success", content: "── Core Tech Stack ────────────────────────────────────" },
+        { type: "output", content: "  Languages   : Node.js · TypeScript · Python · SQL · Go" },
+        { type: "output", content: "  Frameworks  : Express · NestJS · Next.js · FastAPI · Socket.io" },
+        { type: "output", content: "  Databases   : PostgreSQL · Redis · MongoDB · DynamoDB" },
+        { type: "output", content: "  Cloud/Infra : AWS (EC2/S3/Lambda/VPC) · Docker · Nginx · CI/CD" },
+        { type: "output", content: "  Security    : OWASP · RBAC/JWT · SSL/TLS · RLS · Redlock" },
       ];
+
+    case "cache": {
+      const arg = cmd[1] || "";
+      if (arg === "--stats") {
+        return [
+          { type: "success", content: "── Self-Healing Cache Metrics ─────────────────────────" },
+          { type: "output", content: "  Hashing Algorithm : SHA-1 Consistent Hashing" },
+          { type: "output", content: "  Virtual Nodes     : 200 per physical node" },
+          { type: "output", content: "  Failure Detection : Gossip-based membership protocol" },
+          { type: "output", content: "  Routing Topology  : Coordinator-less" },
+          { type: "output", content: "  Unit Tests        : 17 passing tests (100% coverage)" },
+          { type: "success", content: "  System Status     : Healthy & Operational ●" },
+        ];
+      }
+      return [
+        { type: "error", content: "Usage: cache --stats" },
+        { type: "system", content: "Try entering 'cache --stats' to view metrics." },
+      ];
+    }
 
     case "projects":
       return [
-        { type: "success", content: "── Selected Works ─────────────────" },
+        { type: "success", content: "── Selected Works ─────────────────────────────────────" },
         { type: "output", content: "" },
-        { type: "output", content: "  [01] EHR Hospital Management System" },
-        { type: "output", content: "       → Node.js · Fastify · PostgreSQL · JWT · RBAC" },
-        { type: "output", content: "       → 5+ role RBAC · US healthcare client" },
-        { type: "ascii", content: "       ⌁ github.com/fardeenjoad/ehr-fastify-server" },
+        { type: "output", content: "  [01] Self-Healing Distributed Cache" },
+        { type: "output", content: "       → Stale-while-revalidate key-value store; -90% db spikes" },
+        { type: "ascii", content: "       ⌁ github.com/fardeenjoad/self-healing-cache" },
         { type: "output", content: "" },
-        { type: "output", content: "  [02] 3D Real Estate Platform" },
-        { type: "output", content: "       → Node.js · React Three Fiber · Supabase · RabbitMQ · Redis · Docker" },
-        { type: "output", content: "       → Event-driven microservices & immersive floor-by-floor 3D viewer" },
-        { type: "success", content: "       ● In Dev (Q3 2025) · LIVE: 3d-real-estate-platform.vercel.app" },
-        { type: "output", content: "" },
-        { type: "output", content: "  [03] ResolveIQ — AI Customer Support" },
-        { type: "output", content: "       → FastAPI · Python · Groq API · LangChain · Supabase · Next.js · Resend" },
+        { type: "output", content: "  [02] ResolveIQ — AI Customer Support" },
         { type: "output", content: "       → Multi-tenant SaaS with AI ticket routing & auto-replies" },
+        { type: "ascii", content: "       ⌁ ai-customer-support-for-d2-c-brands.vercel.app" },
+        { type: "output", content: "" },
+        { type: "output", content: "  [03] EstateViz" },
+        { type: "output", content: "       → Event-driven microservices & interactive 3D floor explorer" },
         { type: "success", content: "       ● In Dev (Q3 2025) · LIVE: ai-customer-support-for-d2-c-brands.vercel.app" },
         { type: "output", content: "" },
         { type: "system", content: "  Select works are currently in active development." },
+      ];
+
+    case "ledger":
+      return [
+        { type: "system", content: "Initializing ledger consistency audit..." },
+        { type: "output", content: "Connecting to db_ledger_primary ... OK" },
+        { type: "output", content: "Fetching recent transactions (last 1000 requests)..." },
+        { type: "output", content: "Verifying Idempotency-Keys check ... 100% OK" },
+        { type: "output", content: "Analyzing Ledger Balance constraints (Assets = Liabilities + Equity)..." },
+        { type: "success", content: "Audit completed successfully." },
+        { type: "success", content: "  → Total debits  : $4,281,950.00" },
+        { type: "success", content: "  → Total credits : $4,281,950.00" },
+        { type: "success", content: "  → Discrepancy   : $0.00 (Zero Drift)" },
+        { type: "system", content: "Status: Ledger is mathematically sound and consistent. ●" },
       ];
 
     case "experience":
       return [
         { type: "success", content: "── Work Timeline ──────────────────" },
         { type: "output", content: "" },
-        { type: "output", content: "  2024 — Present  Backend Developer (Freelance)" },
-        { type: "output", content: "                  → Production APIs for intl. clients" },
-        { type: "output", content: "                  → LLM pipelines into SaaS products" },
+        { type: "output", content: "  Mar 2024 — Jun 2026   Backend Developer @ Signovate Technologies" },
+        { type: "output", content: "                        → Built scalable web & enterprise backend systems" },
+        { type: "output", content: "                        → Designed APIs (Node.js/FastAPI) & database design (Postgres)" },
+        { type: "output", content: "                        → Implemented Redis caching and AWS CI/CD pipelines" },
         { type: "output", content: "" },
-        { type: "output", content: "  2023 — 2024     Jr. Backend Developer (Startup)" },
-        { type: "output", content: "                  → APIs serving 50K+ users" },
-        { type: "output", content: "                  → 40% latency reduction via caching" },
-        { type: "output", content: "" },
-        { type: "output", content: "  2022 — 2023     Self-Taught Developer" },
-        { type: "output", content: "                  → 200+ hrs coursework" },
-        { type: "output", content: "                  → 10+ full-stack projects built" },
+        { type: "output", content: "  2024 — Present        Freelance Backend Developer" },
+        { type: "output", content: "                        → Developed production APIs for international clients" },
+        { type: "output", content: "                        → Integrated LLM/RAG pipelines into SaaS products" },
       ];
 
     case "contact":
@@ -193,10 +210,10 @@ function processCommand(raw: string): TerminalLine[] {
           { type: "output", content: "}" },
         ];
       }
-      if (file === "resume.pdf") {
+      if (file === "resume.pdf" || file === "resume") {
         return [
-          { type: "error", content: "Binary file — cannot display in terminal." },
-          { type: "system", content: "Download: /resume.pdf" },
+          { type: "success", content: "Opening resume..." },
+          { type: "system", content: "Redirecting to /resume ..." },
         ];
       }
       if (file.startsWith("project_")) {
@@ -324,7 +341,7 @@ function processCommand(raw: string): TerminalLine[] {
           { type: "output", content: "████████████████████ 100%" },
           { type: "success", content: "added 1 package: fardeen-backend-engineer" },
           { type: "output", content: "  + 2 years experience" },
-          { type: "output", content: "  + 15 projects" },
+          { type: "output", content: "  + production projects" },
           { type: "output", content: "  + 0 vulnerabilities" },
           { type: "system", content: "Run 'sudo hire fardeen' to activate." },
         ];
@@ -343,6 +360,12 @@ function processCommand(raw: string): TerminalLine[] {
       }
       return [{ type: "output", content: `git: try 'git log'` }];
 
+    case "resume":
+      return [
+        { type: "success", content: "Opening resume..." },
+        { type: "system", content: "Redirecting to /resume ..." },
+      ];
+
     default:
       return [
         { type: "error", content: `Command not found: '${input}'` },
@@ -357,6 +380,7 @@ export default function Terminal() {
   const [history, setHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
   const [booted, setBooted] = useState(false);
+  const [commandCount, setCommandCount] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -401,6 +425,8 @@ export default function Terminal() {
       const cmd = input.trim();
       if (!cmd) return;
 
+      setCommandCount((prev) => prev + 1);
+
       // Add input line
       const newLines: TerminalLine[] = [
         { type: "input", content: cmd },
@@ -421,6 +447,23 @@ export default function Terminal() {
       setHistory((prev) => [...prev, cmd]);
       setHistoryIndex(-1);
       setInput("");
+
+      // Smooth scroll to sections for projects/contact/skills/stack/experience commands
+      const baseCmd = cmd.toLowerCase().split(/\s+/)[0];
+      const arg = cmd.toLowerCase().split(/\s+/)[1];
+      if (baseCmd === "projects" || baseCmd === "contact" || baseCmd === "skills" || baseCmd === "stack" || baseCmd === "experience") {
+        const targetId = (baseCmd === "skills" || baseCmd === "stack") ? "stack" : baseCmd;
+        setTimeout(() => {
+          document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      }
+
+      // Smooth open resume
+      if (baseCmd === "resume" || (baseCmd === "cat" && (arg === "resume" || arg === "resume.pdf"))) {
+        setTimeout(() => {
+          window.open("/resume", "_blank");
+        }, 500);
+      }
     }
 
     // Arrow up — history navigation
@@ -449,7 +492,7 @@ export default function Terminal() {
     // Tab completion
     if (e.key === "Tab") {
       e.preventDefault();
-      const commands = ["help", "whoami", "about", "skills", "projects", "experience", "contact", "neofetch", "ls", "cat", "ping", "date", "uptime", "sudo", "matrix", "secret", "clear", "npm", "git", "github", "linkedin", "email"];
+      const commands = ["help", "whoami", "about", "skills", "stack", "cache", "projects", "ledger", "experience", "contact", "neofetch", "ls", "cat", "ping", "date", "uptime", "sudo", "matrix", "secret", "clear", "npm", "git", "github", "linkedin", "email", "resume"];
       const match = commands.find((c) => c.startsWith(input.toLowerCase()));
       if (match) setInput(match);
     }
@@ -499,20 +542,23 @@ export default function Terminal() {
         style={{ scrollbarWidth: "thin" }}
       >
         {/* Rendered lines */}
-        {lines.map((line, i) => (
-          <div key={i} className="flex items-start gap-0 min-h-[20px]">
-            {line.type === "input" && (
-              <span className="text-neon font-mono text-xs mr-2 shrink-0 select-none">
-                fardeen.dev $
+        {lines.map((line, i) => {
+          if (!line) return null;
+          return (
+            <div key={i} className="flex items-start gap-0 min-h-[20px]">
+              {line.type === "input" && (
+                <span className="text-neon font-mono text-xs mr-2 shrink-0 select-none">
+                  fardeen.dev $
+                </span>
+              )}
+              <span
+                className={`font-mono text-xs leading-relaxed whitespace-pre-wrap break-all ${getLineColor(line.type)}`}
+              >
+                {line.content}
               </span>
-            )}
-            <span
-              className={`font-mono text-xs leading-relaxed whitespace-pre-wrap break-all ${getLineColor(line.type)}`}
-            >
-              {line.content}
-            </span>
-          </div>
-        ))}
+            </div>
+          );
+        })}
 
         {/* Active input line */}
         {booted && (
@@ -539,7 +585,7 @@ export default function Terminal() {
       {/* Bottom status bar */}
       <div className="flex items-center justify-between px-4 py-1.5 border-t-2 border-border-col bg-surface/60 shrink-0">
         <span className="font-mono text-[9px] text-text-muted/50 uppercase tracking-wider">
-          {lines.filter((l) => l.type === "input").length} commands
+          {commandCount} commands
         </span>
         <span className="font-mono text-[9px] text-text-muted/50 uppercase tracking-wider">
           ↑↓ history · tab complete

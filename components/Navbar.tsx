@@ -22,21 +22,40 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Intersection observer for active section
+  // Scroll-spy logic to detect active section
   useEffect(() => {
-    const sections = document.querySelectorAll("section[id]");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-40% 0px -40% 0px", threshold: 0 }
-    );
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
+    const handleScroll = () => {
+      const sections = document.querySelectorAll("section[id]");
+      // Trigger line is 30% of viewport height from the top
+      const scrollPosition = window.scrollY + window.innerHeight * 0.3;
+      
+      let currentActive = "";
+      
+      for (let i = 0; i < sections.length; i++) {
+        const section = sections[i] as HTMLElement;
+        const rect = section.getBoundingClientRect();
+        const top = rect.top + window.scrollY;
+        const height = rect.height;
+        
+        if (scrollPosition >= top && scrollPosition < top + height) {
+          currentActive = section.id;
+          break;
+        }
+      }
+      
+      // Always highlight contact if scrolled to the very bottom
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 50) {
+        currentActive = "contact";
+      }
+
+      if (currentActive) {
+        setActiveSection(currentActive);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll(); // Run once initially
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
@@ -79,10 +98,10 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="/resume.pdf"
+              href="/resume"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-4 px-4 py-2 text-xs font-mono uppercase tracking-widest bg-accent text-bg font-bold hover:bg-accent/90 transition-all duration-150"
+              className="ml-4 px-4 py-2 text-xs font-mono uppercase tracking-widest border-2 border-border-col text-text-primary hover:border-accent hover:text-accent hover:bg-accent/5 transition-all duration-150 font-bold"
             >
               Resume ↗
             </a>
@@ -118,7 +137,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-bg/98 backdrop-blur-md pt-20 flex flex-col items-center gap-6 md:hidden"
+            className="fixed inset-0 z-40 bg-bg/98 backdrop-blur-md pt-20 flex flex-col items-center gap-6 md:hidden overflow-y-auto max-h-screen pb-8"
           >
             {links.map((link, i) => (
               <motion.a
@@ -134,11 +153,11 @@ export default function Navbar() {
               </motion.a>
             ))}
             <a
-              href="/resume.pdf"
+              href="/resume"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="mt-4 px-8 py-3 bg-accent text-bg font-mono font-bold text-sm uppercase tracking-widest"
+              className="mt-4 px-8 py-3 border-2 border-border-col text-text-primary hover:border-accent hover:text-accent hover:bg-accent/5 font-mono font-bold text-sm uppercase tracking-widest transition-all duration-150"
             >
               Resume ↗
             </a>
